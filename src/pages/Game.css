@@ -1,0 +1,662 @@
+/* ═══════════════════════════════════════════════════════════════
+   ⚔️  PAGE DE JEU — Thème Médiéval Fantasy Immersif
+   ═══════════════════════════════════════════════════════════════ */
+
+.game-page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #0d0a05;
+}
+
+/* ─── Loading ─── */
+.game-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse at center, rgba(92, 58, 30, 0.1) 0%, transparent 60%),
+    #0d0a05;
+  color: var(--parchment);
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+}
+
+.dice-animation {
+  font-size: 4em;
+  animation: diceFloat 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes diceFloat {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-20px) rotate(15deg); }
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR — 1/3 gauche (parchemin sombre)
+   ═══════════════════════════════════════════ */
+
+.game-sidebar {
+  width: 33.33%;
+  min-width: 300px;
+  max-width: 400px;
+  background:
+    linear-gradient(180deg, #1a1209 0%, #2a1f14 50%, #1a1209 100%);
+  border-right: 3px solid var(--leather);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Ornement doré sur le bord droit */
+.game-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--gold-dark) 10%,
+    var(--gold) 50%,
+    var(--gold-dark) 90%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+.sidebar-section {
+  padding: 20px;
+}
+
+/* ── Character Info ── */
+.character-info {
+  border-bottom: 2px solid var(--leather);
+  position: relative;
+}
+
+.character-info::after {
+  content: '⚜';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a1f14;
+  padding: 0 8px;
+  color: var(--gold-dark);
+  font-size: 0.9em;
+}
+
+.btn-back {
+  background: linear-gradient(180deg, #2a1f14, #1a1209);
+  border: 1px solid var(--leather);
+  color: var(--parchment-dark);
+  padding: 5px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-family: var(--font-heading);
+  margin-bottom: 15px;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.btn-back:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 8px rgba(212, 168, 67, 0.2);
+}
+
+.char-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.char-race-picto {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--gold-dark);
+  flex-shrink: 0;
+}
+
+.char-identity h2 {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.4em;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  letter-spacing: 0.5px;
+}
+
+.char-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  padding: 3px 12px;
+  border-radius: 2px;
+  font-size: 0.75em;
+  font-weight: bold;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tag-class {
+  background: linear-gradient(180deg, var(--leather-light), var(--leather));
+  color: var(--gold-light);
+  border: 1px solid var(--gold-dark);
+}
+
+.tag-race {
+  background: rgba(212, 168, 67, 0.1);
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+}
+
+/* ── Barres HP / XP avec style donjon ── */
+.bar-group {
+  margin-bottom: 14px;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  margin-bottom: 5px;
+  color: var(--parchment-dark);
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Quick Stats ── */
+.char-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.qs {
+  background: linear-gradient(145deg, #1a1209, #0d0a05);
+  border-radius: 2px;
+  padding: 7px 4px;
+  text-align: center;
+  border: 1px solid var(--leather);
+  position: relative;
+}
+
+.qs::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px; right: 2px; bottom: 2px;
+  border: 1px solid rgba(212, 168, 67, 0.06);
+  pointer-events: none;
+}
+
+.qs span {
+  display: block;
+  font-size: 0.6em;
+  color: var(--parchment-dark);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: var(--font-heading);
+}
+
+.qs strong {
+  color: var(--gold);
+  font-size: 1.2em;
+  font-family: var(--font-fantasy);
+}
+
+/* ── Compagnons ── */
+.companions-section {
+  flex: 1;
+  padding-top: 25px;
+}
+
+.companions-section h3 {
+  color: var(--gold);
+  font-size: 1em;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--leather);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.companions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.companion-row {
+  background: linear-gradient(145deg, #1a1209, #0d0a05);
+  border-radius: 2px;
+  padding: 12px;
+  border: 1px solid var(--leather);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.companion-row:hover {
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 10px rgba(212, 168, 67, 0.1);
+}
+
+.companion-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.companion-info strong {
+  color: var(--parchment);
+  font-family: var(--font-heading);
+  font-size: 0.95em;
+}
+
+.companion-info span {
+  font-size: 0.8em;
+  color: var(--parchment-dark);
+  font-style: italic;
+}
+
+.companion-hp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-bar {
+  flex: 1;
+  height: 6px;
+  background: #0d0a05;
+  border: 1px solid var(--leather-dark);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blood), var(--blood-light));
+  transition: width 0.3s;
+}
+
+.hp-text {
+  font-size: 0.7em;
+  color: var(--parchment-dark);
+  min-width: 45px;
+  text-align: right;
+  font-family: var(--font-heading);
+}
+
+/* ═══════════════════════════════════════════
+   ZONE PRINCIPALE — 2/3 (grimoire d'aventure)
+   ═══════════════════════════════════════════ */
+
+.game-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: linear-gradient(180deg, #0d0a05, #1a1209);
+}
+
+/* ── Log d'aventure scrollable ── */
+.adventure-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(92, 58, 30, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #0d0a05 0%, #1a1209 50%, #0d0a05 100%);
+}
+
+.log-entry {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 2px;
+  line-height: 1.7;
+  animation: scrollAppear 0.4s ease;
+  position: relative;
+}
+
+@keyframes scrollAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.log-icon {
+  font-size: 1.3em;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Narration — style parchemin */
+.log-narration {
+  background: linear-gradient(135deg, rgba(92, 58, 30, 0.12), rgba(42, 31, 20, 0.2));
+  border-left: 3px solid var(--leather);
+  border: 1px solid rgba(92, 58, 30, 0.3);
+  border-left: 3px solid var(--leather);
+}
+
+.log-narration p {
+  color: var(--parchment);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+/* Joueur — parole dorée */
+.log-player {
+  background: linear-gradient(135deg, rgba(212, 168, 67, 0.08), rgba(166, 124, 46, 0.05));
+  border: 1px solid rgba(212, 168, 67, 0.2);
+  border-left: 3px solid var(--gold);
+}
+
+.log-player p {
+  color: var(--gold-light);
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+/* Dé — accentué bleu */
+.log-dice {
+  background: linear-gradient(135deg, rgba(58, 123, 213, 0.1), rgba(30, 58, 95, 0.15));
+  border: 1px solid rgba(58, 123, 213, 0.3);
+  border-left: 3px solid var(--sapphire-light);
+  text-align: center;
+  justify-content: center;
+}
+
+.log-dice p {
+  color: var(--sapphire-light);
+  font-weight: bold;
+  font-size: 1.15em;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+/* Erreur */
+.log-error {
+  background: linear-gradient(135deg, rgba(139, 0, 0, 0.12), rgba(139, 0, 0, 0.05));
+  border: 1px solid rgba(139, 0, 0, 0.3);
+  border-left: 3px solid var(--blood);
+}
+
+.log-error p {
+  color: #ff8a80;
+  font-style: italic;
+}
+
+/* Typing */
+.log-typing p {
+  color: var(--parchment-dark);
+}
+
+.typing-dots {
+  animation: quillBlink 1.2s infinite;
+}
+
+@keyframes quillBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ── Zone de saisie — style pupitre ── */
+.game-input-area {
+  display: flex;
+  gap: 12px;
+  padding: 16px 30px 20px;
+  background: linear-gradient(180deg, #1a1209, #2a1f14);
+  border-top: 3px solid var(--leather);
+  align-items: stretch;
+  position: relative;
+}
+
+/* Ornement central sur la bordure */
+.game-input-area::before {
+  content: '⚔';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1209;
+  padding: 0 10px;
+  color: var(--gold-dark);
+  font-size: 1em;
+}
+
+.game-textarea {
+  flex: 1;
+  resize: none;
+  padding: 14px 16px;
+  border: 2px solid var(--leather);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #0d0a05, #1a1209);
+  color: var(--parchment);
+  font-size: 15px;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.game-textarea:focus {
+  outline: none;
+  border-color: var(--gold-dark);
+  box-shadow: 0 0 12px rgba(212, 168, 67, 0.15);
+}
+
+.game-textarea::placeholder {
+  color: #5a4a38;
+  font-style: italic;
+}
+
+.game-input-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 130px;
+}
+
+/* Bouton Dé — style pierre magique */
+.btn-dice {
+  background: linear-gradient(180deg, #2a3a50, #1e3a5f);
+  color: var(--parchment);
+  border: 2px solid var(--sapphire);
+  padding: 10px 15px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  flex: 1;
+}
+
+.btn-dice:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1e3a5f, #2a4a6f);
+  border-color: var(--sapphire-light);
+  box-shadow: 0 0 15px rgba(58, 123, 213, 0.25);
+  color: #fff;
+}
+
+.btn-dice:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bouton Parler */
+.btn-send {
+  flex: 1;
+  border-radius: 2px;
+  font-weight: bold;
+}
+
+.btn-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════
+   OVERLAY DÉ — Style pierre runique
+   ═══════════════════════════════════════════ */
+
+.dice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: scrollAppear 0.2s ease;
+}
+
+.dice-box {
+  background: linear-gradient(145deg, #2a1f14, #1a1209);
+  border: 4px solid var(--gold);
+  border-radius: 4px;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 50px rgba(212, 168, 67, 0.25),
+    0 0 100px rgba(212, 168, 67, 0.1),
+    inset 0 0 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Coins décoratifs */
+.dice-box::before,
+.dice-box::after {
+  content: '◆';
+  position: absolute;
+  color: var(--gold);
+  font-size: 0.8em;
+}
+
+.dice-box::before {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dice-box::after {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dice-value {
+  font-size: 3.5em;
+  font-weight: bold;
+  color: var(--parchment);
+  font-family: var(--font-fantasy);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.dice-value.crit {
+  color: var(--gold);
+  text-shadow:
+    0 0 20px rgba(212, 168, 67, 0.8),
+    0 0 40px rgba(212, 168, 67, 0.4);
+  animation: critPulse 0.3s infinite alternate;
+}
+
+.dice-value.fail {
+  color: var(--blood-light);
+  text-shadow:
+    0 0 20px rgba(192, 57, 43, 0.8),
+    0 0 40px rgba(192, 57, 43, 0.4);
+}
+
+@keyframes critPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+/* ═══════════════════════════════════════════
+   Scrollbar — Style parchemin
+   ═══════════════════════════════════════════ */
+
+.adventure-log::-webkit-scrollbar,
+.game-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.adventure-log::-webkit-scrollbar-track,
+.game-sidebar::-webkit-scrollbar-track {
+  background: #0d0a05;
+}
+
+.adventure-log::-webkit-scrollbar-thumb,
+.game-sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--leather), var(--leather-dark));
+  border: 1px solid #0d0a05;
+}
+
+.adventure-log::-webkit-scrollbar-thumb:hover,
+.game-sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--leather-light), var(--leather));
+}
+
+/* ═══════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .game-page {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .game-sidebar {
+    width: 100%;
+    max-width: none;
+    min-width: auto;
+    border-right: none;
+    border-bottom: 3px solid var(--leather);
+    max-height: 40vh;
+  }
+
+  .game-sidebar::after {
+    display: none;
+  }
+
+  .adventure-log {
+    min-height: 40vh;
+    padding: 20px;
+  }
+
+  .game-input-buttons {
+    flex-direction: row;
+    min-width: auto;
+  }
+
+  .game-input-area {
+    flex-direction: column;
+    padding: 12px 15px 15px;
+  }
+}

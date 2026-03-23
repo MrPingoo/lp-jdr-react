@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════
+   🧙  CRÉATION DE PERSONNAGE — Médiéval
+   ═══════════════════════════════════════════ */
+
+.create-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(92, 58, 30, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0d0a05 0%, #1a1209 50%, #0d0a05 100%);
+}
+
+.create-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-section {
+  margin-bottom: 25px;
+  border: 2px solid var(--leather);
+}
+
+.form-section h2 {
+  color: var(--gold);
+  margin-bottom: 20px;
+  font-size: 1.3em;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--leather);
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.form-section h2::after {
+  content: '— ✦ —';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a1f14;
+  padding: 0 10px;
+  color: var(--gold-dark);
+  font-size: 0.6em;
+  letter-spacing: 2px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* ── Compétences ── */
+.abilities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.abilities-header h2 {
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.abilities-header h2::after {
+  display: none;
+}
+
+.total-points {
+  background: linear-gradient(180deg, #1a1209, #0d0a05);
+  padding: 6px 16px;
+  border-radius: 2px;
+  font-size: 0.85em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+.abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ability-item {
+  background: linear-gradient(145deg, #1a1209 0%, #0d0a05 100%);
+  padding: 16px;
+  border-radius: 2px;
+  border: 2px solid var(--leather);
+  position: relative;
+  transition: border-color 0.3s;
+}
+
+.ability-item:hover {
+  border-color: var(--gold-dark);
+}
+
+.ability-item::before {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px; right: 3px; bottom: 3px;
+  border: 1px solid rgba(212, 168, 67, 0.08);
+  pointer-events: none;
+}
+
+.ability-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  color: var(--parchment);
+}
+
+.ability-icon {
+  font-size: 1.4em;
+}
+
+.ability-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ability-range {
+  flex: 1;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(180deg, #0d0a05, #1a1209);
+  border: 1px solid var(--leather);
+  border-radius: 1px;
+  outline: none;
+}
+
+.ability-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  cursor: pointer;
+  border-radius: 2px;
+  border: 2px solid var(--leather-dark);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  transform: rotate(45deg);
+}
+
+.ability-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  cursor: pointer;
+  border-radius: 2px;
+  border: 2px solid var(--leather-dark);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  transform: rotate(45deg);
+}
+
+.ability-value {
+  min-width: 36px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5em;
+  color: var(--gold);
+  font-family: var(--font-fantasy);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.ability-bar {
+  height: 4px;
+  background: #0d0a05;
+  border: 1px solid var(--leather-dark);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.ability-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blood), var(--gold));
+  transition: width 0.25s ease;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .form-row,
+  .abilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .abilities-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

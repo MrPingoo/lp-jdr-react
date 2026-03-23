@@ -1,0 +1,177 @@
+/* ═══════════════════════════════════════════
+   📜  LISTE DES PERSONNAGES — Médiéval
+   ═══════════════════════════════════════════ */
+
+.characters-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(92, 58, 30, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #0d0a05 0%, #1a1209 50%, #0d0a05 100%);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ── État vide ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px dashed var(--leather);
+  border-style: dashed;
+}
+
+.empty-state h2 {
+  color: var(--gold);
+  margin: 15px 0 10px;
+  font-family: var(--font-heading);
+  font-size: 1.6em;
+}
+
+.empty-state p {
+  color: var(--parchment-dark);
+  margin-bottom: 25px;
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+/* ── Grille de personnages ── */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.character-card {
+  border: 2px solid var(--leather);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 168, 67, 0.15);
+}
+
+.char-card-header {
+  border-bottom: 2px solid var(--leather);
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.char-card-header::after {
+  content: '— ✦ —';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a1f14;
+  padding: 0 10px;
+  color: var(--gold-dark);
+  font-size: 0.7em;
+  letter-spacing: 2px;
+}
+
+.char-card-header h2 {
+  color: var(--gold);
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+.char-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 2px;
+  font-size: 0.8em;
+  font-weight: bold;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-class {
+  background: linear-gradient(180deg, var(--leather-light), var(--leather));
+  color: var(--gold-light);
+  border: 1px solid var(--gold-dark);
+}
+
+.badge-race {
+  background: rgba(212, 168, 67, 0.1);
+  color: var(--gold);
+  border: 1px solid var(--gold-dark);
+}
+
+/* ── Mini-stats D&D ── */
+.char-stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat-mini {
+  background: linear-gradient(180deg, #1a1209, #0d0a05);
+  border-radius: 2px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 1px solid var(--leather);
+  position: relative;
+}
+
+.stat-mini::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px; right: 2px; bottom: 2px;
+  border: 1px solid rgba(212, 168, 67, 0.08);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.stat-mini span {
+  display: block;
+  font-size: 0.65em;
+  color: var(--parchment-dark);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: var(--font-heading);
+}
+
+.stat-mini strong {
+  color: var(--gold);
+  font-size: 1.3em;
+  font-family: var(--font-fantasy);
+}
+
+/* ── Actions ── */
+.char-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.char-card-actions .btn:first-child {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

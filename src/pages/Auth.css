@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════
+   🏰  AUTHENTIFICATION — Style Médiéval
+   ═══════════════════════════════════════════ */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(92, 58, 30, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(139, 0, 0, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0d0a05 0%, #1a1209 40%, #2a1f14 100%);
+  position: relative;
+}
+
+/* Effet de vignette sur les bords */
+.auth-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  text-align: center;
+  border: 3px solid var(--leather);
+  background:
+    linear-gradient(145deg, #2a1f14 0%, #1f1610 50%, #2a1f14 100%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(92, 58, 30, 0.15),
+    inset 0 1px 0 rgba(212, 168, 67, 0.1);
+}
+
+/* Coin décoratif */
+.auth-card::after {
+  content: '⚜';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--stone-darkest);
+  padding: 0 12px;
+  color: var(--gold);
+  font-size: 1.4em;
+}
+
+.auth-logo {
+  font-size: 4.5em;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.auth-card h1 {
+  color: var(--gold);
+  margin-bottom: 2px;
+  font-size: 1.8em;
+  font-family: var(--font-display);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+
+.auth-card h2 {
+  color: var(--parchment-dark);
+  margin-bottom: 30px;
+  font-size: 1em;
+  font-weight: normal;
+  font-family: var(--font-body);
+  font-style: italic;
+}
+
+.auth-card form {
+  text-align: left;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--leather);
+  position: relative;
+}
+
+.auth-footer::before {
+  content: '◆';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a1f14;
+  padding: 0 10px;
+  color: var(--gold-dark);
+  font-size: 0.7em;
+}
+
+.auth-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+  font-family: var(--font-heading);
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.auth-footer a:hover {
+  color: var(--gold-light);
+  text-shadow: 0 0 8px rgba(212, 168, 67, 0.4);
+  text-decoration: none;
+}
