@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api';
+const API_URL = 'http://localhost:8080';
 
 const api = axios.create({
   baseURL: API_URL,
@@ -61,7 +61,7 @@ export const deleteCharacter = async (id) => {
 
 // Game
 export const sendGameMessage = async (gameId, message) => {
-  const response = await api.post(`/games/${gameId}/message`, { message });
+  const response = await api.post(`/chat`, { message });
   return response.data;
 };
 

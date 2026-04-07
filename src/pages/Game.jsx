@@ -159,24 +159,24 @@ function Game() {
     setSending(true);
 
     try {
-      if (gameId && gameId !== 'local') {
-        const response = await sendGameMessage(gameId, userMsg);
+      // if (gameId && gameId !== 'local') {
+        const data = await sendGameMessage(gameId, userMsg);
         setAdventureLog((prev) => [
           ...prev,
-          { type: 'narration', text: response.message || response.text || response.content },
+          { type: 'narration', text: data.response},
         ]);
         // Mise à jour des stats si fournies
-        if (response.hp !== undefined) setHp(response.hp);
-        if (response.xp !== undefined) setXp(response.xp);
-        if (response.companions) setCompanions(response.companions);
-      } else {
+        // if (response.hp !== undefined) setHp(response.hp);
+        // if (response.xp !== undefined) setXp(response.xp);
+        // if (response.companions) setCompanions(response.companions);
+      /*} else {
         // Simulation locale
         await new Promise((r) => setTimeout(r, 1500));
         const simulated = simulateAIResponse(userMsg, character);
         setAdventureLog((prev) => [...prev, { type: 'narration', text: simulated }]);
         // Simuler gain d'XP
         setXp((prev) => Math.min(prev + 10, xpToLevel));
-      }
+      }*/
     } catch {
       setAdventureLog((prev) => [
         ...prev,
