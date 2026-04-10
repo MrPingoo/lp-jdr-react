@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080';
+const API_URL = 'http://localhost:8080/api';
 
 const api = axios.create({
   baseURL: API_URL,
@@ -22,7 +22,7 @@ api.interceptors.request.use(
 
 // Auth
 export const loginUser = async (email, password) => {
-  const response = await api.post('/login', { email, password });
+  const response = await api.post('/login_check', { email, password });
   if (response.data.token) {
     localStorage.setItem('token', response.data.token);
   }
@@ -61,7 +61,7 @@ export const deleteCharacter = async (id) => {
 
 // Game
 export const sendGameMessage = async (gameId, message) => {
-  const response = await api.post(`/chat`, { message });
+  const response = await api.post(`/games/${gameId}/message`, { message });
   return response.data;
 };
 
